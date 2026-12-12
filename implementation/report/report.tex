@@ -106,11 +106,17 @@ These are pre-layout estimates at one technology corner. All performance measure
 \newpage
 \sectionline{Reproduction guide}
 {\LARGE\bfseries Reproduce all eight CPU configurations}\par
+\small\setlength{\parskip}{4pt}
 
 \heading{1. Submit the ZIP or open the files locally}
 Upload \path{submission.zip} to Gradescope. It contains \path{report.pdf} and \path{implementation/} at the top level.
 
-To run the experiment on a course Linux machine, start in the directory containing those two items. A fresh Git checkout has the same layout. If you only have the ZIP, place it in an empty directory and run \mbox{\texttt{unzip submission.zip}} there. From the extracted files or checkout, save the original results once before running the experiment.
+For a local run on a course Linux machine, extract the ZIP and enter its directory.
+{\small\begin{verbatim}
+unzip submission.zip -d cs505-lab5
+cd cs505-lab5
+\end{verbatim}}
+If you already have the extracted files or a Git checkout, start in the directory containing \path{report.pdf} and \path{implementation/}. From there, save the original results before the first run.
 {\small\begin{verbatim}
 cd implementation
 cp -R results ../reference-results
