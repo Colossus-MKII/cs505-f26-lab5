@@ -50,6 +50,8 @@ The PPA flow creates temporary netlists, waveforms and compiled designs. Set `TM
 
 ## Reading the data
 
+The submission includes the original PPA logs in `results/ppa/raw.zip`. To inspect those logs in a fresh copy, run `unzip results/ppa/raw.zip -d results/ppa` from `implementation/`. Both the CSV summaries and the report can be read directly. Running `make ppa` generates fresh logs under `results/ppa/raw/`.
+
 - `results/correlation.csv` uses four mutually exclusive conditional-branch counts. `correct_taken` and `correct_not_taken` are hits. `miss_pred_taken` means taken was predicted and the branch fell through. `miss_pred_not_taken` means fall-through was predicted and the branch was taken. `jumps` counts JAL/JALR separately. Accuracy is undefined for workloads with zero conditional branches. `executed` includes the terminal instruction.
 - `results/ppa/designs.csv` contains the minimum period in ns, frequency in MHz, mapped cell area in µm² and the longest path's endpoints. In `results/ppa/raw/<variant>/`, `critical.rpt` is the worst whole-design path and `path-cells.v.txt` identifies mapped instances and connected nets. `ex-inst-to-pc.rpt` is a separate query limited to those two register groups. Raw timing from the ASAP7 library uses ps.
 - `results/ppa/workloads.csv` contains cycles, total estimated power in mW, elapsed time in ns and energy in nJ for each benchmark. The matching `.sim.log`, `.power.rpt` and `.power.log` files record pass/cycles, component power in watts, and activity normalization. Total suite runtime and energy are sums over one execution per program. Suite power is total energy divided by total time.
