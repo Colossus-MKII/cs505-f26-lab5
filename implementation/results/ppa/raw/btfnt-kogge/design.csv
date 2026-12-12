@@ -1,0 +1,2 @@
+variant,area_um2,period_ns,fmax_mhz,startpoint,endpoint
+btfnt-kogge,2534.5872,1.2485190429700002,800.9489367668607,cpu.pc_$_SDFFE_PN0P__Q_E_$_AND__Y_B_$_AND__A_Y_$_MUX__S_Y_$_SDFF_PN0__D_Q_$_SDFF_PN0__Q_2,cpu.pc_$_SDFFE_PN0P__Q_23

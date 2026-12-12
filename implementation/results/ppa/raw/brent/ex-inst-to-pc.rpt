@@ -1,0 +1,60 @@
+Startpoint: cpu.ex_inst_$_SDFFE_PN0P__Q_12
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: cpu.pc_$_SDFFE_PN1P__Q
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+        Delay          Time   Description
+---------------------------------------------------------------------
+   0.00000000    0.00000000   clock clk (rise edge)
+   0.00000000    0.00000000   clock network delay (ideal)
+   0.00000000    0.00000000 ^ cpu.ex_inst_$_SDFFE_PN0P__Q_12/CLK (DFFHQx4_ASAP7_75t_L)
+ 329.66076660  329.66076660 ^ cpu.ex_inst_$_SDFFE_PN0P__Q_12/Q (DFFHQx4_ASAP7_75t_L)
+  52.06837845  381.72915649 v _20417_/Y (INVx1_ASAP7_75t_L)
+  52.26191711  433.99105835 v _20428_/Y (HB1xp67_ASAP7_75t_L)
+  16.63033676  450.62139893 ^ _20982_/Y (OAI21xp33_ASAP7_75t_L)
+  16.33751488  466.95892334 v _20985_/Y (OAI221xp5_ASAP7_75t_L)
+  21.10250854  488.06143188 ^ _20986_/Y (OAI211xp5_ASAP7_75t_L)
+  13.30141544  501.36285400 v _20987_/Y (OAI21xp33_ASAP7_75t_L)
+  40.76872253  542.13159180 ^ _21140_/Y (AOI32xp33_ASAP7_75t_L)
+  18.80906487  560.94061279 v _24609_/Y (XNOR2xp5_ASAP7_75t_L)
+  28.05944443  589.00006104 ^ _16268_/Y (OAI31xp33_ASAP7_75t_L)
+  20.76155853  609.76165771 v _16273_/Y (A2O1A1Ixp33_ASAP7_75t_L)
+  28.64009094  638.40173340 ^ _16277_/Y (A2O1A1O1Ixp25_ASAP7_75t_L)
+  22.59287262  660.99456787 v _16279_/Y (OAI21xp5_ASAP7_75t_L)
+  27.72632217  688.72088623 ^ _16286_/Y (A2O1A1O1Ixp25_ASAP7_75t_L)
+  25.06994629  713.79083252 v _16290_/Y (O2A1O1Ixp33_ASAP7_75t_L)
+  22.53858185  736.32946777 ^ _16293_/Y (O2A1O1Ixp33_ASAP7_75t_L)
+  21.61898422  757.94842529 v _16296_/Y (O2A1O1Ixp33_ASAP7_75t_L)
+  32.90700912  790.85546875 ^ _16299_/Y (O2A1O1Ixp33_ASAP7_75t_L)
+  23.72496605  814.58038330 v _16302_/Y (O2A1O1Ixp33_ASAP7_75t_L)
+  31.44107246  846.02148438 v _16307_/Y (OA211x2_ASAP7_75t_L)
+  19.47753143  865.49902344 ^ _16309_/Y (OAI31xp33_ASAP7_75t_L)
+  13.32534122  878.82434082 v _16312_/Y (A2O1A1Ixp33_ASAP7_75t_L)
+  26.43712997  905.26147461 ^ _16317_/Y (A2O1A1O1Ixp25_ASAP7_75t_L)
+  17.92965698  923.19116211 v _16320_/Y (A2O1A1O1Ixp25_ASAP7_75t_L)
+  34.54864120  957.73980713 v _16322_/Y (OA211x2_ASAP7_75t_L)
+  26.79689789  984.53668213 ^ _16323_/Y (OAI31xp33_ASAP7_75t_L)
+  21.87794304 1006.41461182 v _16328_/Y (A2O1A1Ixp33_ASAP7_75t_L)
+  29.57767296 1035.99230957 ^ _16332_/Y (AOI311xp33_ASAP7_75t_L)
+  16.19726562 1052.18957520 ^ _16335_/Y (OR3x1_ASAP7_75t_L)
+  10.13389397 1062.32348633 v _16339_/Y (NAND3xp33_ASAP7_75t_L)
+  15.40034771 1077.72375488 ^ _16340_/Y (A2O1A1Ixp33_ASAP7_75t_L)
+  14.66038418 1092.38415527 ^ _16341_/Y (AO21x1_ASAP7_75t_L)
+   0.00000000 1092.38415527 ^ cpu.pc_$_SDFFE_PN1P__Q/D (DFFHQx4_ASAP7_75t_L)
+              1092.38415527   data arrival time
+
+   0.00000000    0.00000000   clock clk (rise edge)
+   0.00000000    0.00000000   clock network delay (ideal)
+   0.00000000    0.00000000   clock reconvergence pessimism
+                 0.00000000 ^ cpu.pc_$_SDFFE_PN1P__Q/CLK (DFFHQx4_ASAP7_75t_L)
+  -9.18530941   -9.18530941   library setup time
+                -9.18530941   data required time
+---------------------------------------------------------------------
+                -9.18530941   data required time
+              -1092.38415527   data arrival time
+---------------------------------------------------------------------
+              -1101.56945801   slack (VIOLATED)
+
+

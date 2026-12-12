@@ -1,0 +1,2 @@
+variant,area_um2,period_ns,fmax_mhz,startpoint,endpoint
+native,2459.80638,1.11188354492,899.3747632733875,cpu.ex_inst_$_SDFFE_PN0P__Q_19,cpu.pc_$_SDFFE_PN1P__Q

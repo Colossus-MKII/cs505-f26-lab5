@@ -1,0 +1,5 @@
+variant,area_um2,delay_ps,equivalence
+native,14.66748,358.51498413,PASS
+ripple,17.07318,473.86090088,PASS
+brent,13.851,386.10525513,PASS
+kogge,18.77904,267.69033813,PASS

@@ -1,0 +1,2 @@
+variant,area_um2,period_ns,fmax_mhz,startpoint,endpoint
+btfnt,2541.4398,1.24201721191,805.14182123304,cpu.pc_$_SDFFE_PN0P__Q_E_$_AND__Y_B_$_AND__A_Y_$_MUX__S_Y_$_SDFF_PN0__D_Q_$_SDFF_PN0__Q_2,cpu.pc_$_SDFFE_PN1P__Q

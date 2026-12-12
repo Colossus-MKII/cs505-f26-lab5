@@ -1,0 +1,4 @@
+WAIT_RESULT PASS if_waits=3 data_waits=6 loads=2 stores=1 resolved=2 corrections=1 variant=btfnt
+WAIT_RESULT PASS if_waits=3 data_waits=6 loads=2 stores=1 resolved=2 corrections=1 variant=btfnt-ripple
+WAIT_RESULT PASS if_waits=3 data_waits=6 loads=2 stores=1 resolved=2 corrections=1 variant=btfnt-brent
+WAIT_RESULT PASS if_waits=3 data_waits=6 loads=2 stores=1 resolved=2 corrections=1 variant=btfnt-kogge

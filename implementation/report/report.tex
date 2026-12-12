@@ -1,0 +1,110 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.85in,top=0.76in,bottom=0.80in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[hidelinks,pdftitle={Branch prediction across four jump-target adders},pdfsubject={CS 505 Fall 2026 Lab 5}]{hyperref}
+\definecolor{ink}{HTML}{155762}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\headheight}{14pt}\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize CS 505 \enspace$\cdot$\enspace Lab 5 \enspace$\cdot$\enspace Technical report draft}
+\fancyfoot[R]{\footnotesize\thepage}
+\newcommand{\heading}[1]{\vspace{5pt}{\large\bfseries\color{ink}#1}\par}
+\newcommand{\sectionline}[1]{{\small\bfseries\color{ink}#1}\par}
+\input{numbers}
+\begin{document}
+
+\sectionline{Computer Architecture \enspace/ \enspace Fall 2026 \enspace/ \enspace Options 4 and 6}
+{\LARGE\bfseries Branch prediction across four jump-target adders}\par
+Does a branch predictor give the same benefit with different jump-target adders? Eight builds of the Lab 2 processor pair four adders with two fetch policies. Across the eleven benchmarks, backward-taken, forward-not-taken (BTFNT) prediction saved \savedCycles{} cycles with each adder. Whether that turned into a shorter runtime depended on the clock period of the complete mapped design.
+
+\heading{Design and hypothesis}
+The Lab 2 RV32I processor has three stages: fetch, execute, and memory/writeback. Its original front end fetches the next sequential instruction. A taken conditional branch costs one bubble while execute redirects fetch. Many loop-closing branches jump backward for most iterations. The hypothesis was that predicting such branches as taken would remove enough bubbles to pay for the extra fetch logic.
+
+The BTFNT front end decodes a legal conditional branch and checks the sign of its displacement. Fetch selects the signed branch offset for a backward branch and four otherwise, then adds that value to the PC. One flip-flop carries the predicted direction into execute when fetch accepts the instruction. The other experimental factor is a separate adder in execute: \texttt{JALR} computes an indirect jump target by adding its signed immediate to a forwarded register and clearing bit zero. Each fetch policy was built with a native Verilog \texttt{+}, ripple-carry, Brent--Kung and Kogge--Stone at that expression.
+
+Execute compares the saved direction with the actual branch outcome using forwarded operands. A correct prediction allows the next fetch to proceed. A wrong prediction suppresses the younger fetch, inserts one bubble, and selects either the branch target for a missed taken branch or \texttt{branch PC + 4} for a missed fall-through. Unconditional jumps (\texttt{JAL}/\texttt{JALR}) retain their original one-cycle redirect.
+
+\heading{Eight mapped designs}
+\begin{center}
+\small\setlength{\tabcolsep}{4.4pt}
+\begin{tabular}{llrrrrrr}\toprule
+ & & Suite & Period & Cell area & Runtime & Avg.\ power & Energy\\
+\texttt{JALR} adder & Fetch & cycles & (ns) & ($\mu$m$^2$) & ($\mu$s) & (mW) & (nJ)\\ \midrule
+\input{matrix}\\\bottomrule
+\end{tabular}
+\end{center}
+Each row runs every benchmark once at the design's estimated maximum clock rate. Within a fetch policy, all four adders agree on every program's cycle count. At a shared clock frequency, switching on prediction would save 9.62\% of suite runtime for every adder. With each build at its own clock limit, native \texttt{+} is the fastest sequential build (36.77~$\mu$s), while Brent--Kung with BTFNT is the fastest of all eight (35.14~$\mu$s). Ripple-carry with BTFNT uses the least estimated energy (179.00~nJ) and finishes in 38.55~$\mu$s.
+
+\newpage
+\sectionline{Benchmark results}
+{\LARGE\bfseries Where prediction helped}\par
+All eight SoCs use the same program binaries and 256-byte memory. The table gives the BTFNT miss count for conditional branches. The last four columns compare estimated runtime with BTFNT against sequential fetch \emph{with the same adder}. Negative values indicate faster execution. The cycle counts apply to every adder.
+\begin{center}
+\small\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{lrrrrrrrr}\toprule
+ & \multicolumn{2}{c}{Conditional} & \multicolumn{2}{c}{Cycles} & \multicolumn{4}{c}{Change in workload runtime with BTFNT}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-9}
+Program & Branches & Misses & Seq. & BTFNT & Native & Ripple & Brent--Kung & Kogge--Stone\\ \midrule
+\input{workloads}\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\includegraphics[width=.95\linewidth]{paired.pdf}\\
+{\small Suite totals. Each bar uses the matching sequential-fetch design as its baseline.}
+\end{center}
+
+\texttt{sieve127} benefits from repeated backward branches in its initialization, marking and scanning loops. Prediction reduces its cycle count from 1,018 to 860. At the other extreme, \texttt{popcount} contains no conditional branch. All eight designs finish in 44 cycles, so its runtime follows the clock period directly.
+
+\texttt{histogram} exposes a different limit. BTFNT missed only two of 712 branches, the final exits of its two backward loops. This saves 708 cycles, but most cycles execute ordinary instructions. With the native adder, runtime increases by 4.27\%. At their respective maximum clock rates, prediction improves 3 of 11 workloads with the native adder, 11 with ripple-carry, 9 with Brent--Kung, and 8 with Kogge--Stone. All four predictor builds make the same branch decisions.
+
+\newpage
+\sectionline{Option 6 \enspace/ \enspace Cycle-accurate functional simulation}
+{\LARGE\bfseries Checking each branch and each cycle}\par
+The independent C++17 model reads the same RV32I memory image as Verilog. It advances fetch, execute and memory/writeback on each clock edge and models bypassed operands, RAM accesses, memory-mapped I/O and exceptions. In baseline mode it fetches sequentially. In prediction mode it computes its own next PC and stores the predicted direction alongside the fetched instruction. A miss changes the subsequent fetch stream and the time needed to finish.
+
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrr}\toprule
+ & \multicolumn{2}{c}{Correct} & \multicolumn{2}{c}{Incorrect} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Policy & Taken & Fall-through & Pred.\ taken & Pred.\ fall-through & Accuracy\\ \midrule
+\input{directions}\\\bottomrule
+\end{tabular}
+\end{center}
+These counts combine all \branches{} dynamic conditional branches across one execution of each benchmark. Sequential fetch behaves like an always-fall-through predictor. BTFNT correctly anticipated 3,344 taken branches and incurred 161 new misses on backward branches that fell through. The difference accounts for all \savedCycles{} saved cycles.
+
+The model supplies an additional check on this arithmetic. Across these benchmarks with immediate-response memory, cycles equal executed instructions plus unconditional jumps plus conditional direction misses plus two boundary cycles per program (initial fetch and observation of the terminal trap). BTFNT executes \instructions{} instructions including the terminating traps, incurs \jumps{} unconditional redirects and 1,515 conditional misses, and spends 22 cycles at program boundaries. That gives \predCycles{} cycles, exactly the count from gate-level simulation.
+
+\heading{Can a wrong prediction change the program?}
+A read-only Verilog monitor records 20 fields each active cycle, including PC/request, execute instruction, writeback, memory/I/O operations, exceptions, and predicted and actual branch directions. The C++ model needs two timing modes because the four adders compute the same addresses without adding a pipeline stage. Each of the eight RTL builds runs separately against its matching model mode. Across \programCount{} programs, all \checks{} model/RTL traces and \edges{} monitored edges matched. Comparing ordered register writes, stores, I/O outputs and exceptions also showed that changing the policy preserved architectural effects on all test programs.
+
+Three directed assembly tests cover all four combinations of prediction and outcome, suppress a wrong-path RAM or I/O write, and distinguish a false predicted fetch fault from a real target fault. One deliberately sends a misprediction toward misaligned and unmapped addresses; execution resumes and reports success. Another takes an actual branch outside RAM and must raise the instruction-bus exception. A separate CPU-port test holds instruction and data responses to check that a stalled branch retains its prediction and that the returning load resolves the branch correctly.
+
+\newpage
+\sectionline{Interpreting the matrix and reproducing the results}
+{\LARGE\bfseries Why the adder choice matters}\par
+Reading across each pair isolates the effect of turning on prediction for one adder. The isolated-delay column comes from a separate mapping of the masked \texttt{JALR} calculation. All four isolated circuits passed a SAT equivalence check for every 32-bit register value and signed 12-bit immediate.
+\begin{center}
+\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lrrrrr}\toprule
+ & Isolated delay & \multicolumn{4}{c}{Change with BTFNT, relative to the matching sequential build}\\
+\cmidrule(lr){3-6}
+Adder & (ps) & Clock period & Cell area & Suite runtime & Suite energy\\ \midrule
+\input{deltas}\\\bottomrule
+\end{tabular}
+\end{center}
+
+The cycle reduction is large enough to tolerate up to a 10.65\% increase in clock period before the speedup disappears. With native \texttt{+}, the break-even period is \breakEven{} ns; the measured \predPeriod{} ns exceeds it. The other three adders come in below their respective break-even periods. Ripple-carry benefits most relative to its own baseline. Its long sequential clock period gives it room to improve, so the largest percentage gain and the fastest final design belong to different builds.
+
+The ripple-carry BTFNT critical path launches from the execute instruction register and ends at the PC (1.290 ns). The two prefix-adder BTFNT designs instead have worst paths through RAM selection and fetch-address logic ending at the PC. The restricted execute-instruction-to-PC delays are 1.117 ns for Brent--Kung and 1.052 ns for Kogge--Stone, both shorter than their respective whole-design periods. The faster standalone Kogge--Stone adder therefore does not set the shortest predictor clock.
+
+\heading{Measurement conditions}
+Yosys/ABC mapped each complete SoC into the ASAP7 low-threshold typical-corner library. OpenSTA measured minimum period with an ideal clock and mapped cell area came from Yosys. For all \gateRuns{} design/workload pairs, Verilator ran the gate-level benchmark and captured switching activity during execution, starting after program loading. OpenSTA scaled the recorded activity to that design's maximum clock rate and estimated total power. The suite runs each benchmark once. Runtime is cycles times minimum period. Energy is workload power times runtime, and suite average power is total energy divided by total runtime.
+
+These are pre-layout estimates at one technology corner. All performance measurements use the 256-byte SoC. Five larger directed instruction tests use 1 KiB for correctness only. Routed wiring, clock-tree costs and a different program mix could change the measured rankings.
+
+\heading{Reproduce on the course machine}
+From the extracted submission, run
+\begin{quote}\ttfamily cd implementation\\ make reproduce\end{quote}
+This regenerates every measurement and model check, then writes \path{../report.pdf}. Run \texttt{make images} to rebuild the supplied binaries from assembly. The README lists the tools and commands. In the \path{results/} directory, \path{rtl_cycles.csv} and \path{correlation.csv} give test results and branch counts. Under \path{results/ppa/}, the files \path{designs.csv} and \path{workloads.csv} contain the physical estimates. The subdirectory \path{raw/} contains the timing paths, simulation logs and power reports.
+\end{document}

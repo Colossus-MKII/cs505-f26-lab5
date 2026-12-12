@@ -1,0 +1,2 @@
+variant,area_um2,period_ns,fmax_mhz,startpoint,endpoint
+ripple,2452.56012,1.31353515625,761.3043284314455,cpu.ex_inst_$_SDFFE_PN0P__Q_5,cpu.pc_$_SDFFE_PN0P__Q_29

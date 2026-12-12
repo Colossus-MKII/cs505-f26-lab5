@@ -1,0 +1,2 @@
+variant,area_um2,period_ns,fmax_mhz,startpoint,endpoint
+btfnt-ripple,2515.8519,1.28962719727,775.4178898497884,cpu.ex_inst_$_SDFFE_PN0P__Q_26,cpu.pc_$_SDFFE_PN1P__Q

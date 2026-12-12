@@ -1,0 +1,2 @@
+variant,area_um2,period_ns,fmax_mhz,startpoint,endpoint
+kogge,2463.83046,1.19023828125,840.1679023042261,cpu.ex_inst_$_SDFFE_PN0P__Q_19,cpu.mw_result_$_SDFFE_PN0P__Q

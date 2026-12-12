@@ -1,0 +1,2 @@
+variant,area_um2,period_ns,fmax_mhz,startpoint,endpoint
+brent,2459.5731,1.1390821533200002,877.89980475541,cpu.ex_inst_$_SDFFE_PN0P__Q_12,cpu.mw_result_$_SDFFE_PN0P__Q

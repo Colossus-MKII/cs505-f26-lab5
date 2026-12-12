@@ -1,0 +1,8 @@
+[PHASE] Loading program: /common/home/jw2046/cs505-f26-lab5/implementation/software/images/sieve127.hex
+[PHASE] CPU program execution
+[INFO] exception vector=0x00000002
+TEST_RESULT PASS cycles=1018
+- src/rv32i-common-tb/soc_tb_io.vh:50: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.053 devel
+- Verilator: $finish at 15us; walltime 1.122 s; speed 13.681 us/s
+- Verilator: cpu 1.121 s on 1 threads; allocated 23 MB
