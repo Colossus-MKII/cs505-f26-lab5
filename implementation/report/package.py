@@ -34,7 +34,7 @@ def pack_raw_measurements(ppa, scratch):
 def main():
     implementation = Path(__file__).resolve().parents[1]
     root = implementation.parent
-    archive = root / "submission.zip"
+    archive = root / "cs505-lab5.zip"
     ppa = implementation / "results/ppa"
     with tempfile.TemporaryDirectory(dir=root) as scratch:
         pending = Path(scratch) / archive.name
