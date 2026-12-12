@@ -108,15 +108,14 @@ These are pre-layout estimates at one technology corner. All performance measure
 {\LARGE\bfseries Reproduce all eight CPU configurations}\par
 \small\setlength{\parskip}{4pt}
 
-\heading{1. Submit the ZIP or open the files locally}
-Upload \path{cs505-lab5.zip} to Gradescope. It contains \path{report.pdf} and \path{implementation/} at the top level.
-
-For a local run on a course Linux machine, extract the ZIP and enter its directory.
+\heading{1. Open the submitted archive}
+\path{cs505-lab5.tar.gz} contains \path{report.pdf} and \path{implementation/} at the top level. On a course Linux machine, extract the archive and enter its directory.
 {\small\begin{verbatim}
-unzip cs505-lab5.zip -d cs505-lab5
+mkdir -p cs505-lab5
+tar -xzf cs505-lab5.tar.gz -C cs505-lab5
 cd cs505-lab5
 \end{verbatim}}
-If the ZIP is already extracted, start in the directory containing \path{report.pdf} and \path{implementation/}. From there, save the original results before the first run.
+If the files are already extracted, start in the directory containing \path{report.pdf} and \path{implementation/}. From there, save the original results before the first run.
 {\small\begin{verbatim}
 cd implementation
 cp -R results ../reference-results

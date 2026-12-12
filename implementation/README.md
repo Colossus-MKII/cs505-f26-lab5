@@ -18,7 +18,7 @@ cd implementation
 make reproduce
 ```
 
-This regenerates the results, raw SoC measurements and `../report.pdf`. The 30 input images are included. Run `make images` first to rebuild them from their assembly. To rebuild the report and `../cs505-lab5.zip` for Gradescope from the existing measurements, use `make package`.
+This regenerates the results, raw SoC measurements and `../report.pdf`. The 30 input images are included. Run `make images` first to rebuild them from their assembly. To rebuild the report and `../cs505-lab5.tar.gz` from the existing measurements, use `make package`.
 
 | Command from `implementation/` | Output |
 | --- | --- |
