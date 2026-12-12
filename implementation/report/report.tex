@@ -81,7 +81,7 @@ A read-only Verilog monitor records 20 fields each active cycle, including PC/re
 Three directed assembly tests cover all four combinations of prediction and outcome, suppress a wrong-path RAM or I/O write, and distinguish a false predicted fetch fault from a real target fault. One deliberately sends a misprediction toward misaligned and unmapped addresses; execution resumes and reports success. Another takes an actual branch outside RAM and must raise the instruction-bus exception. A separate CPU-port test holds instruction and data responses to check that a stalled branch retains its prediction and that the returning load resolves the branch correctly.
 
 \newpage
-\sectionline{Interpreting the matrix and reproducing the results}
+\sectionline{Interpreting the matrix}
 {\LARGE\bfseries Why the adder choice matters}\par
 Reading across each pair isolates the effect of turning on prediction for one adder. The isolated-delay column comes from a separate mapping of the masked \texttt{JALR} calculation. All four isolated circuits passed a SAT equivalence check for every 32-bit register value and signed 12-bit immediate.
 \begin{center}
@@ -103,8 +103,46 @@ Yosys/ABC mapped each complete SoC into the ASAP7 low-threshold typical-corner l
 
 These are pre-layout estimates at one technology corner. All performance measurements use the 256-byte SoC. Five larger directed instruction tests use 1 KiB for correctness only. Routed wiring, clock-tree costs and a different program mix could change the measured rankings.
 
-\heading{Reproduce on the course machine}
-From the extracted submission, run
-\begin{quote}\ttfamily cd implementation\\ make reproduce\end{quote}
-This regenerates every measurement and model check, then writes \path{../report.pdf}. Run \texttt{make images} to rebuild the supplied binaries from assembly. The README lists the tools and commands. In the \path{results/} directory, \path{rtl_cycles.csv} and \path{correlation.csv} give test results and branch counts. Under \path{results/ppa/}, the files \path{designs.csv} and \path{workloads.csv} contain the physical estimates. The subdirectory \path{raw/} contains the timing paths, simulation logs and power reports.
+\newpage
+\sectionline{Reproduction guide}
+{\LARGE\bfseries Reproduce all eight CPU configurations}\par
+
+\heading{1. Open a fresh copy}
+On a course Linux machine, start in the directory containing \path{submission.zip}.
+Run the commands below. The last command saves the submitted data for comparison after the experiment.
+{\small\begin{verbatim}
+unzip submission.zip -d lab5-replay
+cd lab5-replay/implementation
+cp -R results ../reference-results
+\end{verbatim}}
+For a fresh Git checkout, start at the repository root, run \texttt{cd implementation}, and use the same \texttt{cp} command. All remaining commands run from \path{implementation/}.
+
+\heading{2. Use the course toolchain}
+The flow uses GNU Make, Python 3 with Matplotlib, a C++17 compiler, Icarus Verilog (\texttt{iverilog} and \texttt{vvp}), and pdfLaTeX. The scripts load Yosys/ABC, OpenSTA, Verilator and the ASAP7 library from \path{/common/users/shared/fluxlab-tools}. An equivalent installation can set \texttt{FLUXLAB\_TOOLS} to its bundle root. The 30 program images are included. To regenerate them from assembly first, run \texttt{make images} with the course RISC-V cross-toolchain.
+
+\heading{3. Run the full experiment}
+{\small\begin{verbatim}
+make reproduce
+\end{verbatim}}
+This command runs each stage below, then writes the rebuilt PDF to \path{../report.pdf}. The default PPA run builds two CPU configurations concurrently and uses two compiler jobs per configuration.
+
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lp{0.71\linewidth}@{}}\toprule
+Individual target & Expected output under \path{results/}\\ \midrule
+\texttt{make rtl} & 240 program/design passes in \path{rtl_cycles.csv} and four wait-state passes in \path{predictor_wait.log}.\\
+\texttt{make model} & 240 matching C++/RTL traces in \path{correlation.csv}, covering 255,956 clock edges.\\
+\texttt{make isolated} & Four passing jump-target equivalence checks, with delay and area in \path{isolated.csv}.\\
+\texttt{make ppa} & Eight mapped designs in \path{ppa/designs.csv} and 88 gate-level benchmark runs in \path{ppa/workloads.csv}.\\
+\texttt{make report} & Checks the saved CSVs against each other and renders the tables, plot and PDF.\\
+\bottomrule\end{tabular}
+\end{center}
+
+\heading{4. Check the results}
+Compare the new cycle traces and physical estimates with the submitted CSVs:
+{\small\begin{verbatim}
+diff -u ../reference-results/correlation.csv results/correlation.csv
+diff -u ../reference-results/ppa/workloads.csv results/ppa/workloads.csv
+\end{verbatim}}
+An empty diff means the files match exactly. Across the eleven benchmarks, each sequential-fetch build should total \textbf{33,072 cycles}, and each BTFNT build \textbf{29,889}. For a discrepancy, the per-program \path{.sim.log} and \path{.power.rpt} files are in \path{results/ppa/raw/<variant>/}. To regenerate only the PDF from the supplied measurements, run \texttt{make report}.
 \end{document}
